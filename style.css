@@ -587,6 +587,73 @@ nav a:focus-visible,
   color:var(--color-heading);
 }
 
+/* Card slider (homepage: The Sharing Space)
+   A row of cards that scrolls sideways. Swipe on phones; the arrow
+   buttons (shown by script.js) move one screenful at a time.
+   3 cards visible on desktop, 2 on tablets, 1 and a peek on phones. */
+.card-slider{
+  --slider-gap:var(--space-lg);
+  --slider-visible:3;
+}
+
+.card-track{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - (var(--slider-visible) - 1) * var(--slider-gap)) / var(--slider-visible));
+  gap:var(--slider-gap);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  /* room for the card hover lift and shadow, which would otherwise be clipped */
+  padding-block:var(--space-2xs) var(--space-lg);
+  margin-block:calc(-1 * var(--space-2xs)) calc(-1 * var(--space-lg));
+}
+
+.card-track::-webkit-scrollbar{ display:none; }
+
+.card-track > *{ scroll-snap-align:start; }
+
+.slider-controls{
+  display:none;               /* only shown once script.js has set up the buttons */
+  justify-content:center;
+  gap:var(--space-sm);
+  margin-top:var(--space-lg);
+}
+
+.card-slider.is-ready .slider-controls{ display:flex; }
+
+.slider-btn{
+  width:44px;
+  height:44px;
+  border:1px solid var(--color-heading);
+  border-radius:50%;
+  background:transparent;
+  color:var(--color-heading);
+  font-size:var(--text-base);
+  cursor:pointer;
+  transition:background 0.2s ease, color 0.2s ease;
+}
+
+.slider-btn:hover:not(:disabled),
+.slider-btn:focus-visible{
+  background:var(--color-heading);
+  color:var(--color-white);
+}
+
+.slider-btn:disabled{
+  opacity:0.3;
+  cursor:default;
+}
+
+@media (max-width: 900px){
+  .card-slider{ --slider-visible:2; }
+}
+
+@media (max-width: 600px){
+  .card-slider{ --slider-visible:1.15; --slider-gap:var(--space-sm); }
+}
+
 @media (prefers-reduced-motion:reduce){
   .book-cover img,
   .space-card{ transition:none; }

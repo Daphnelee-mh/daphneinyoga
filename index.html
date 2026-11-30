@@ -95,25 +95,51 @@
         <h2><a href="/blog.html">The Sharing Space</a></h2>
         <p>Where observations find their way into words.</p>
       </div>
-      <div class="card-grid">
-        <a class="space-card" href="/posts/bhagavad-gita.html">
-          <p class="card-meta">Ongoing</p>
-          <h3>Bhagavad Gita: A Journey from Confusion to Clarity</h3>
-          <p>Exploring the Inner Battlefield and the Path of Wisdom: Self, Duty, and Conscious Action.</p>
-          <span class="card-link">Read the series &rarr;</span>
-        </a>
-        <a class="space-card" href="/posts/santosha.html">
-          <p class="card-meta">November 2026</p>
-          <h3>Santosha (Contentment): Finding Peace in Where We Are</h3>
-          <p>From contentment, balance finds its way to us, peace settles within, happiness quietly arises, and equanimity takes root.</p>
-          <span class="card-link">Read &rarr;</span>
-        </a>
-        <a class="space-card" href="/posts/vipassana.html">
-          <p class="card-meta">October 2026</p>
-          <h3>Ten Days of Silence: My Vipassana Experience</h3>
-          <p>Ten days of silence, stillness, and turning inward. Learning to see things as they really are.</p>
-          <span class="card-link">Read &rarr;</span>
-        </a>
+      <!-- Slider: swipe on phones, arrow buttons on desktop.
+           Newest post goes right after the Bhagavad Gita card. -->
+      <div class="card-slider">
+        <div class="card-track" id="writing-track">
+          <a class="space-card" href="/posts/bhagavad-gita.html">
+            <p class="card-meta">Ongoing</p>
+            <h3>Bhagavad Gita: A Journey from Confusion to Clarity</h3>
+            <p>Exploring the Inner Battlefield and the Path of Wisdom: Self, Duty, and Conscious Action.</p>
+            <span class="card-link">Read the series &rarr;</span>
+          </a>
+          <a class="space-card" href="/posts/santosha.html">
+            <p class="card-meta">November 2026</p>
+            <h3>Santosha (Contentment): Finding Peace in Where We Are</h3>
+            <p>From contentment, balance finds its way to us, peace settles within, happiness quietly arises, and equanimity takes root.</p>
+            <span class="card-link">Read &rarr;</span>
+          </a>
+          <a class="space-card" href="/posts/vipassana.html">
+            <p class="card-meta">October 2026</p>
+            <h3>Ten Days of Silence: My Vipassana Experience</h3>
+            <p>Ten days of silence, stillness, and turning inward. Learning to see things as they really are.</p>
+            <span class="card-link">Read &rarr;</span>
+          </a>
+          <a class="space-card" href="/posts/abhyasa-vairagya.html">
+            <p class="card-meta">September 2026</p>
+            <h3>Abhyasa (Practice) &amp; Vairagya (Non-attachment): The Ease in Effort</h3>
+            <p>Care enough to act wholeheartedly, choosing the direction without forcing outcomes.</p>
+            <span class="card-link">Read &rarr;</span>
+          </a>
+          <a class="space-card" href="/posts/why-what-how.html">
+            <p class="card-meta">August 2026</p>
+            <h3>Why, What, How: The Starting Point of Everything</h3>
+            <p>Where curiosity becomes inquiry, reflection deepens into understanding, and understanding becomes a way of seeing ourselves, one another, and the world.</p>
+            <span class="card-link">Read &rarr;</span>
+          </a>
+          <a class="space-card" href="/posts/the-four-keys-to-four-locks.html">
+            <p class="card-meta">August 2026</p>
+            <h3>The Four Keys to Four Locks</h3>
+            <p>See how we react to pleasant and unpleasant experiences, to good and bad actions — and meet each with the appropriate key.</p>
+            <span class="card-link">Read &rarr;</span>
+          </a>
+        </div>
+        <div class="slider-controls">
+          <button type="button" class="slider-btn" data-direction="-1" aria-controls="writing-track" aria-label="Previous posts">&larr;</button>
+          <button type="button" class="slider-btn" data-direction="1" aria-controls="writing-track" aria-label="Next posts">&rarr;</button>
+        </div>
       </div>
       <p class="space-more"><a href="/blog.html">Read all posts &rarr;</a></p>
     </div>

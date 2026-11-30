@@ -103,6 +103,43 @@ function navHeight() {
 }
 
 
+// ----- Card slider (homepage) -----
+// Arrow buttons scroll one screenful of cards. Swiping and
+// keyboard tabbing work without this, through normal scrolling.
+
+document.querySelectorAll(".card-slider").forEach(slider => {
+    const track = slider.querySelector(".card-track");
+    const buttons = slider.querySelectorAll(".slider-btn");
+    if (!track || buttons.length === 0) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Grey out an arrow when there is nothing more in that direction
+    function updateButtons() {
+        const atStart = track.scrollLeft <= 1;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+        buttons.forEach(button => {
+            button.disabled = button.dataset.direction === "-1" ? atStart : atEnd;
+        });
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            track.scrollBy({
+                left: Number(button.dataset.direction) * track.clientWidth,
+                behavior: reduceMotion ? "auto" : "smooth"
+            });
+        });
+    });
+
+    track.addEventListener("scroll", updateButtons, { passive: true });
+    window.addEventListener("resize", updateButtons);
+
+    slider.classList.add("is-ready");
+    updateButtons();
+});
+
+
 // ----- Side notes (Bhagavad Gita) -----
 // Terms open on hover, keyboard focus, or tap.
 
