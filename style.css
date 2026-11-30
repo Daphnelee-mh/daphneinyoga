@@ -164,11 +164,13 @@ li + li {
     margin-top: var(--space-md);
 }
 
-/* a heading hugs the text below it */
+/* gap between a heading and the text below it.
+   Kept much smaller than the gap above the heading (--space-xl),
+   so the heading still reads as part of the section it introduces. */
 :is(.flow, .tab-content, .content-toggle-content, .reflection-box,
     .side-note-group, .reference, .core-value, .content-col)
     > :is(h1, h2, h3, h4, h5, h6) + * {
-    margin-top: var(--space-2xs);
+    margin-top: var(--space-sm);
 }
 
 
