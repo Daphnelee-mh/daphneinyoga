@@ -1111,6 +1111,22 @@ nav a:focus-visible,
     width: 60%;
 }
 
+/* Comparison table variant (e.g. the three Gunas side by side):
+   equal-width columns instead of the 40/60 split above */
+.content-table--compare td:first-child,
+.content-table--compare td:last-child {
+    width: auto;
+}
+
+.content-table--compare th,
+.content-table--compare td {
+    vertical-align: top;
+}
+
+.content-table--compare th[scope="row"] {
+    width: 18%;
+}
+
 /* Collapsible content toggle */
 .content-toggle {
     border: 1px solid #e5e5e5;
@@ -1838,6 +1854,43 @@ nav.scrolled .dropbtn {
     .content-table td {
         padding: 12px 10px;
         font-size: var(--text-sm);
+    }
+
+    /* Comparison table: stack each row into a block on small screens,
+       labelling each cell from its data-label attribute */
+    .content-table--compare thead {
+        display: none;
+    }
+
+    .content-table--compare,
+    .content-table--compare tbody,
+    .content-table--compare tr,
+    .content-table--compare th,
+    .content-table--compare td {
+        display: block;
+        width: 100%;
+    }
+
+    .content-table--compare tr {
+        margin-bottom: var(--space-sm);
+        border: 1px solid var(--color-border);
+    }
+
+    .content-table--compare th[scope="row"],
+    .content-table--compare td {
+        width: 100%;
+        border: none;
+    }
+
+    .content-table--compare th[scope="row"] {
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .content-table--compare td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 600;
+        color: var(--color-heading);
     }
 }
 
