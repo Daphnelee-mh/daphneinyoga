@@ -668,6 +668,7 @@ nav a:focus-visible,
 
 .footer{
   width:100%;
+  box-sizing:border-box; /* keep the padding inside the 100% width, so the footer doesn't overflow sideways */
   text-align:center;
   padding:var(--space-md) var(--space-md) var(--space-sm);
   background-color:var(--color-bg-alt);
