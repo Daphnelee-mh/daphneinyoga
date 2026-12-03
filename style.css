@@ -1870,6 +1870,7 @@ nav.scrolled .dropbtn {
     .content-table--compare td {
         display: block;
         width: 100%;
+        box-sizing: border-box; /* keep padding and borders inside the 100% width */
     }
 
     .content-table--compare tr {
