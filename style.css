@@ -518,8 +518,9 @@ nav a:focus-visible,
   transition:transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.book:hover .book-cover img,
-.book:focus-visible .book-cover img{
+/* only linked books lift on hover; a book without a link (still reading) stays still */
+a.book:hover .book-cover img,
+a.book:focus-visible .book-cover img{
   transform:translateY(-6px);
   box-shadow:0 14px 26px rgba(0,0,0,0.2), 0 3px 6px rgba(0,0,0,0.12);
 }
